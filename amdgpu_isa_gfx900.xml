@@ -98556,6 +98556,52 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
           <IsProgramTerminator>FALSE</IsProgramTerminator>
           <IsImmediatelyExecuted>FALSE</IsImmediatelyExecuted>
         </InstructionFlags>
+        <InstructionName>V_WRITELANE_B32</InstructionName>
+        <Description>Write the scalar value in the first input into the specified lane of a vector register where the lane select is in the second input.
+[derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL]</Description>
+        <InstructionEncodings>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>ENC_VOP3</EncodingName>
+            <EncodingCondition>default</EncodingCondition>
+            <Opcode Radix="10">650</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_B32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>SRC0</FieldName>
+                <DataFormatName>FMT_NUM_B32</DataFormatName>
+                <OperandType>OPR_SSRC_NOLIT</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>SRC1</FieldName>
+                <DataFormatName>FMT_NUM_B32</DataFormatName>
+                <OperandType>OPR_SSRC_LANESEL</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+        </InstructionEncodings>
+        <FunctionalGroup>
+          <Name>VALU</Name>
+          <FunctionalSubgroups>
+            <Subgroup>NOT_ASSIGNED</Subgroup>
+          </FunctionalSubgroups>
+        </FunctionalGroup>
+      </Instruction>
+      <Instruction Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+        <InstructionFlags>
+          <IsBranch>FALSE</IsBranch>
+          <IsConditionalBranch>FALSE</IsConditionalBranch>
+          <IsIndirectBranch>FALSE</IsIndirectBranch>
+          <IsProgramTerminator>FALSE</IsProgramTerminator>
+          <IsImmediatelyExecuted>FALSE</IsImmediatelyExecuted>
+        </InstructionFlags>
         <InstructionName>V_BCNT_U32_B32</InstructionName>
         <Description>Count the number of "1" bits in the vector input and store the result into a vector register.
 [derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL]</Description>

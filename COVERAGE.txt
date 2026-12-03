@@ -1,11 +1,11 @@
 === gfx900 derivation coverage ===
 records: 2470
-  IDENTICAL        2323
+  IDENTICAL        2324
   OPCODE_DIFFERS   0
   TARGET_ONLY      3
   SHAPE_DIFFERS    0
   ABSENT           40
-  UNSYNTHESISABLE  104
+  UNSYNTHESISABLE  103
 
 -- ABSENT (40) --
   BUFFER_ATOMIC_ADD_F32            ENC_MUBUF  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): buffer_atomic_add_f32
@@ -51,8 +51,8 @@ records: 2470
 
 -- SHAPE_DIFFERS (0) --
 
--- UNSYNTHESISABLE (104) --
-  BUFFER_STORE_LDS_DWORD           ENC_MUBUF  no candidate reproduces cdna1 on gfx908: 'buffer_store_lds_dword off, s[0:3], s4': <stdin>:1:24: error: invalid operand for instruction; 'buffer_store_lds_dword
+-- UNSYNTHESISABLE (103) --
+  BUFFER_STORE_LDS_DWORD           ENC_MUBUF  no candidate reproduces cdna1 on gfx908: 'buffer_store_lds_dword off, s[0:3], 1': <stdin>:1:24: error: invalid operand for instruction; 'buffer_store_lds_dword 
   DS_GWS_BARRIER                   ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_barrier v0': <stdin>:1:1: error: too few operands for instruction
   DS_GWS_INIT                      ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_init v0': <stdin>:1:1: error: too few operands for instruction
   DS_GWS_SEMA_BR                   ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_sema_br v0': <stdin>:1:1: error: too few operands for instruction
@@ -155,7 +155,6 @@ records: 2470
   V_SUBREV_U16                     VOP2_INST_LITERAL literal encoding but no operand can carry a literal
   V_SUBREV_U32                     VOP2_INST_LITERAL literal encoding but no operand can carry a literal
   V_SUB_CO_U32                     VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_sub_co_u32_sdwa v0, s[0:1], v1, v2': <stdin>:1:23: error: invalid operand for instruction
-  V_WRITELANE_B32                  ENC_VOP3   no candidate reproduces cdna1 on gfx908: 'v_writelane_b32_e64 v0, s0, s1': <stdin>:1:1: error: e64 variant of this instruction is not supported; 'v_writelane_b3
 
 -- UNMAPPED operand types encountered (0) --
 

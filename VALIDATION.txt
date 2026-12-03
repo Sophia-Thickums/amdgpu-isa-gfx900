@@ -1,0 +1,6 @@
+spec instruction names: 1088
+files disassembled: 71
+instructions: 2187439
+distinct mnemonics: 176
+covered by spec: 176/176 (100.0% of distinct)
+instructions not described: 0 (0.000% of all)

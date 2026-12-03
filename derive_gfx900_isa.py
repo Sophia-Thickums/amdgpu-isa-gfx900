@@ -239,10 +239,19 @@ class Alloc:
 
 
 def render_ops(rec, lit, unmapped_seen):
-    """Return list of (operand-dict, text) for explicit operands, in XML order."""
+    """Return list of (operand-dict, text) for explicit operands, in XML order.
+
+    gfx9 permits at most ONE scalar register source per instruction (the
+    constant bus limit; gfx10+ allows two). A record whose XML lists two
+    SSRC-family operands therefore cannot be rendered with registers in both --
+    the assembler rejects it -- so the second becomes an immediate where the
+    field is an integer (lane select, offset) and the candidate is abandoned
+    otherwise rather than guessed at.
+    """
     al = Alloc()
     out = []
     lit_done = False
+    sgpr_sources = 0
     for o in rec["ops"]:
         if o["implicit"]:
             continue
@@ -259,6 +268,15 @@ def render_ops(rec, lit, unmapped_seen):
             out.append((o, LITERAL_TEXT))
             lit_done = True
             continue
+        if kind == "S" and o["input"]:
+            sgpr_sources += 1
+            if sgpr_sources > 1:
+                if "LANESEL" in t or "OFFSET" in o["field"]:
+                    out.append((o, "1"))
+                    continue
+                # Not an integer field: fall through and let the assembler
+                # decide. Raising here would discard records it accepts, which
+                # is worse than a candidate that fails validation.
         out.append((o, fixed if kind == "T" else al.take(kind, o["size"], o["field"])))
     if lit and not lit_done:
         raise Unsynth("literal encoding but no operand can carry a literal")

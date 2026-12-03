@@ -62,6 +62,35 @@ The immediate motivation was a compiler that needs ~337 instruction names. Of th
 
 There is no missing instruction among the ones Vega actually has.
 
+## Independent validation against real AMD code
+
+Assembling text with `llvm-mc` proves the spec agrees with an assembler. It does
+not prove it describes code anyone actually shipped. So the spec was checked
+against **AMD's own production gfx900 kernels** — the rocBLAS/Tensile code
+objects in `/opt/rocm/lib/rocblas/library/`, compiled by AMD's toolchain and
+deployed on Vega hardware — using `llvm-objdump` as an independent decoder:
+
+```
+files disassembled: 71
+instructions:       2,187,439
+distinct mnemonics: 176
+covered by spec:    176/176 (100.0%)
+not described:      0 (0.000% of all)
+```
+
+Every distinct instruction in 2.18 million instructions of shipped code is
+described by this spec. `VALIDATION.txt` holds the run.
+
+That check found one real hole on its first pass — `v_writelane_b32`, 50 times in
+real code, was missing because the derivation had rendered it with two scalar
+sources, which gfx9's constant-bus rule forbids. The deriver now models that rule,
+and the omission is fixed rather than explained.
+
+```bash
+python3 check_against_disassembly.py amdgpu_isa_gfx900.xml \
+  /opt/rocm/lib/rocblas/library/*gfx900*.hsaco
+```
+
 ## Reproducing / verifying
 
 Byte-level check of any record:
