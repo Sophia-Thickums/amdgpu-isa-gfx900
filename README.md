@@ -91,6 +91,21 @@ python3 check_against_disassembly.py amdgpu_isa_gfx900.xml \
   /opt/rocm/lib/rocblas/library/*gfx900*.hsaco
 ```
 
+## Consumed by a real importer
+
+Being well-formed is not the same as being usable. The file was fed to the ISA-XML
+importer of a real compiler that consumes this schema (ROCm/hrx-system's
+`parse_amdgpu_isa_xml_paths_for_instructions`):
+
+```
+requested: 1088 instruction names
+parsed:    1088 instructions
+operands:  7979
+```
+
+Every instruction and every operand was extracted. `importer_check.py` reproduces
+it from a checkout of that project.
+
 ## Reproducing / verifying
 
 Byte-level check of any record:
