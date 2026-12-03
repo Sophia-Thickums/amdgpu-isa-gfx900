@@ -1,0 +1,327 @@
+=== gfx900 derivation coverage ===
+records: 2470
+  IDENTICAL        2323
+  OPCODE_DIFFERS   0
+  TARGET_ONLY      3
+  SHAPE_DIFFERS    0
+  ABSENT           40
+  UNSYNTHESISABLE  104
+
+-- ABSENT (40) --
+  BUFFER_ATOMIC_ADD_F32            ENC_MUBUF  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): buffer_atomic_add_f32
+  BUFFER_ATOMIC_PK_ADD_F16         ENC_MUBUF  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): buffer_atomic_pk_add_f16
+  V_ACCVGPR_READ                   ENC_VOP3P  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_accvgpr_read_b32
+  V_ACCVGPR_WRITE                  ENC_VOP3P  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_accvgpr_write_b32
+  V_DOT2C_F32_F16                  ENC_VOP2   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2c_f32_f16
+  V_DOT2C_F32_F16                  ENC_VOP3   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2c_f32_f16
+  V_DOT2C_F32_F16                  VOP2_INST_LITERAL <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2c_f32_f16
+  V_DOT2C_F32_F16                  VOP2_VOP_DPP <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2c_f32_f16
+  V_DOT2C_I32_I16                  ENC_VOP2   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2c_i32_i16
+  V_DOT2C_I32_I16                  ENC_VOP3   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2c_i32_i16
+  V_DOT2C_I32_I16                  VOP2_INST_LITERAL <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2c_i32_i16
+  V_DOT2C_I32_I16                  VOP2_VOP_DPP <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2c_i32_i16
+  V_DOT2_F32_F16                   ENC_VOP3P  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2_f32_f16
+  V_DOT2_I32_I16                   ENC_VOP3P  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2_i32_i16
+  V_DOT2_U32_U16                   ENC_VOP3P  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot2_u32_u16
+  V_DOT4C_I32_I8                   ENC_VOP2   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot4c_i32_i8
+  V_DOT4C_I32_I8                   ENC_VOP3   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot4c_i32_i8
+  V_DOT4C_I32_I8                   VOP2_INST_LITERAL <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot4c_i32_i8
+  V_DOT4C_I32_I8                   VOP2_VOP_DPP <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot4c_i32_i8
+  V_DOT4_I32_I8                    ENC_VOP3P  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot4_i32_i8
+  V_DOT4_U32_U8                    ENC_VOP3P  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot4_u32_u8
+  V_DOT8C_I32_I4                   ENC_VOP2   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot8c_i32_i4
+  V_DOT8C_I32_I4                   ENC_VOP3   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot8c_i32_i4
+  V_DOT8C_I32_I4                   VOP2_INST_LITERAL <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot8c_i32_i4
+  V_DOT8C_I32_I4                   VOP2_VOP_DPP <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot8c_i32_i4
+  V_DOT8_I32_I4                    ENC_VOP3P  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot8_i32_i4
+  V_DOT8_U32_U4                    ENC_VOP3P  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_dot8_u32_u4
+  V_FMAC_F32                       ENC_VOP2   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_fmac_f32
+  V_FMAC_F32                       ENC_VOP3   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_fmac_f32
+  V_FMAC_F32                       VOP2_INST_LITERAL <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_fmac_f32
+  V_FMAC_F32                       VOP2_VOP_DPP <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_fmac_f32
+  V_PK_FMAC_F16                    ENC_VOP2   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_pk_fmac_f16
+  V_PK_FMAC_F16                    ENC_VOP3   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_pk_fmac_f16
+  V_PK_FMAC_F16                    VOP2_INST_LITERAL <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_pk_fmac_f16
+  V_PK_FMAC_F16                    VOP2_VOP_DPP <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_pk_fmac_f16
+  V_XNOR_B32                       ENC_VOP2   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_xnor_b32
+  V_XNOR_B32                       ENC_VOP3   <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_xnor_b32
+  V_XNOR_B32                       VOP2_INST_LITERAL <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_xnor_b32
+  V_XNOR_B32                       VOP2_VOP_DPP <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_xnor_b32
+  V_XNOR_B32                       VOP2_VOP_SDWA <stdin>:1:1: error: instruction not supported on this GPU (gfx900): v_xnor_b32
+
+-- SHAPE_DIFFERS (0) --
+
+-- UNSYNTHESISABLE (104) --
+  BUFFER_STORE_LDS_DWORD           ENC_MUBUF  no candidate reproduces cdna1 on gfx908: 'buffer_store_lds_dword off, s[0:3], s4': <stdin>:1:24: error: invalid operand for instruction; 'buffer_store_lds_dword
+  DS_GWS_BARRIER                   ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_barrier v0': <stdin>:1:1: error: too few operands for instruction
+  DS_GWS_INIT                      ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_init v0': <stdin>:1:1: error: too few operands for instruction
+  DS_GWS_SEMA_BR                   ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_sema_br v0': <stdin>:1:1: error: too few operands for instruction
+  DS_GWS_SEMA_P                    ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_sema_p': <stdin>:1:1: error: too few operands for instruction
+  DS_GWS_SEMA_RELEASE_ALL          ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_sema_release_all': <stdin>:1:1: error: too few operands for instruction
+  DS_GWS_SEMA_V                    ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_sema_v': <stdin>:1:1: error: too few operands for instruction
+  DS_ORDERED_COUNT                 ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_ordered_count v0, v1': <stdin>:1:1: error: too few operands for instruction
+  EXP                              ENC_EXP    unsupported encoding ENC_EXP
+  GLOBAL_ATOMIC_ADD_F32            ENC_FLAT_GLBL no candidate reproduces cdna1 on gfx908: 'global_atomic_add_f32 v0, v[1:2], v3, off': <stdin>:1:39: error: invalid operand for instruction; 'global_atomic_add_f
+  GLOBAL_ATOMIC_PK_ADD_F16         ENC_FLAT_GLBL no candidate reproduces cdna1 on gfx908: 'global_atomic_pk_add_f16 v0, v[1:2], v3, off': <stdin>:1:42: error: invalid operand for instruction; 'global_atomic_pk
+  IMAGE_ATOMIC_ADD                 ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_add v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:18: error: invalid operand for instruction; 'image_atomi
+  IMAGE_ATOMIC_AND                 ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_and v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:18: error: invalid operand for instruction; 'image_atomi
+  IMAGE_ATOMIC_CMPSWAP             ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_cmpswap v0, v[1:4], s[0:7] dmask:0x1': <stdin>:1:22: error: invalid operand for instruction; 'image_atomi
+  IMAGE_ATOMIC_DEC                 ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_dec v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:18: error: invalid operand for instruction; 'image_atomi
+  IMAGE_ATOMIC_INC                 ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_inc v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:18: error: invalid operand for instruction; 'image_atomi
+  IMAGE_ATOMIC_OR                  ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_or v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:17: error: invalid operand for instruction; 'image_atomic
+  IMAGE_ATOMIC_SMAX                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_smax v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:19: error: invalid operand for instruction; 'image_atom
+  IMAGE_ATOMIC_SMIN                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_smin v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:19: error: invalid operand for instruction; 'image_atom
+  IMAGE_ATOMIC_SUB                 ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_sub v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:18: error: invalid operand for instruction; 'image_atomi
+  IMAGE_ATOMIC_SWAP                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_swap v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:19: error: invalid operand for instruction; 'image_atom
+  IMAGE_ATOMIC_UMAX                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_umax v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:19: error: invalid operand for instruction; 'image_atom
+  IMAGE_ATOMIC_UMIN                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_umin v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:19: error: invalid operand for instruction; 'image_atom
+  IMAGE_ATOMIC_XOR                 ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_atomic_xor v[0:3], v[4:7], s[0:7] dmask:0xf': <stdin>:1:18: error: invalid operand for instruction; 'image_atomi
+  IMAGE_GATHER4                    ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4 v[0:3], v[4:6], s[0:7], s[8:11] dmask:0xf': <stdin>:1:47: error: invalid image_gather dmask: only one bi
+  IMAGE_GATHER4H                   ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4h v[0:3], v[4:6], s[0:7], s[8:11] dmask:0xf': <stdin>:1:48: error: invalid image_gather dmask: only one b
+  IMAGE_GATHER4H_PCK               ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4h_pck v[0:3], v[4:6], s[0:7], s[8:11] dmask:0xf': <stdin>:1:1: error: invalid instruction; 'image_gather4
+  IMAGE_GATHER4_B                  ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_b v[0:3], v[4:7], s[0:7], s[8:11] dmask:0xf': <stdin>:1:49: error: invalid image_gather dmask: only one 
+  IMAGE_GATHER4_B_CL               ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_b_cl v[0:3], v[4:8], s[0:7], s[8:11] dmask:0xf': <stdin>:1:52: error: invalid image_gather dmask: only o
+  IMAGE_GATHER4_B_CL_O             ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_b_cl_o v[0:3], v[4:9], s[0:7], s[8:11] dmask:0xf': <stdin>:1:54: error: invalid image_gather dmask: only
+  IMAGE_GATHER4_B_O                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_b_o v[0:3], v[4:8], s[0:7], s[8:11] dmask:0xf': <stdin>:1:51: error: invalid image_gather dmask: only on
+  IMAGE_GATHER4_C                  ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c v[0:3], v[4:7], s[0:7], s[8:11] dmask:0xf': <stdin>:1:49: error: invalid image_gather dmask: only one 
+  IMAGE_GATHER4_CL                 ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_cl v[0:3], v[4:7], s[0:7], s[8:11] dmask:0xf': <stdin>:1:50: error: invalid image_gather dmask: only one
+  IMAGE_GATHER4_CL_O               ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_cl_o v[0:3], v[4:8], s[0:7], s[8:11] dmask:0xf': <stdin>:1:52: error: invalid image_gather dmask: only o
+  IMAGE_GATHER4_C_B                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_b v[0:3], v[4:8], s[0:7], s[8:11] dmask:0xf': <stdin>:1:51: error: invalid image_gather dmask: only on
+  IMAGE_GATHER4_C_B_CL             ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_b_cl v[0:3], v[4:9], s[0:7], s[8:11] dmask:0xf': <stdin>:1:54: error: invalid image_gather dmask: only
+  IMAGE_GATHER4_C_B_CL_O           ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_b_cl_o v[0:3], v[4:10], s[0:7], s[8:11] dmask:0xf': <stdin>:1:57: error: invalid image_gather dmask: o
+  IMAGE_GATHER4_C_B_O              ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_b_o v[0:3], v[4:9], s[0:7], s[8:11] dmask:0xf': <stdin>:1:53: error: invalid image_gather dmask: only 
+  IMAGE_GATHER4_C_CL               ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_cl v[0:3], v[4:8], s[0:7], s[8:11] dmask:0xf': <stdin>:1:52: error: invalid image_gather dmask: only o
+  IMAGE_GATHER4_C_CL_O             ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_cl_o v[0:3], v[4:9], s[0:7], s[8:11] dmask:0xf': <stdin>:1:54: error: invalid image_gather dmask: only
+  IMAGE_GATHER4_C_L                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_l v[0:3], v[4:8], s[0:7], s[8:11] dmask:0xf': <stdin>:1:51: error: invalid image_gather dmask: only on
+  IMAGE_GATHER4_C_LZ               ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_lz v[0:3], v[4:7], s[0:7], s[8:11] dmask:0xf': <stdin>:1:52: error: invalid image_gather dmask: only o
+  IMAGE_GATHER4_C_LZ_O             ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_lz_o v[0:3], v[4:8], s[0:7], s[8:11] dmask:0xf': <stdin>:1:54: error: invalid image_gather dmask: only
+  IMAGE_GATHER4_C_L_O              ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_l_o v[0:3], v[4:9], s[0:7], s[8:11] dmask:0xf': <stdin>:1:53: error: invalid image_gather dmask: only 
+  IMAGE_GATHER4_C_O                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_c_o v[0:3], v[4:8], s[0:7], s[8:11] dmask:0xf': <stdin>:1:51: error: invalid image_gather dmask: only on
+  IMAGE_GATHER4_L                  ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_l v[0:3], v[4:7], s[0:7], s[8:11] dmask:0xf': <stdin>:1:49: error: invalid image_gather dmask: only one 
+  IMAGE_GATHER4_LZ                 ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_lz v[0:3], v[4:6], s[0:7], s[8:11] dmask:0xf': <stdin>:1:50: error: invalid image_gather dmask: only one
+  IMAGE_GATHER4_LZ_O               ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_lz_o v[0:3], v[4:7], s[0:7], s[8:11] dmask:0xf': <stdin>:1:52: error: invalid image_gather dmask: only o
+  IMAGE_GATHER4_L_O                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_l_o v[0:3], v[4:8], s[0:7], s[8:11] dmask:0xf': <stdin>:1:51: error: invalid image_gather dmask: only on
+  IMAGE_GATHER4_O                  ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_o v[0:3], v[4:7], s[0:7], s[8:11] dmask:0xf': <stdin>:1:49: error: invalid image_gather dmask: only one 
+  IMAGE_GATHER8H_PCK               ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather8h_pck v[0:3], v[4:6], s[0:7], s[8:11] dmask:0xf': <stdin>:1:1: error: invalid instruction; 'image_gather8
+  S_CBRANCH_G_FORK                 SOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  S_CBRANCH_G_FORK                 SOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  S_CBRANCH_G_FORK                 SOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  S_CBRANCH_JOIN                   SOP1_INST_LITERAL literal encoding but no operand can carry a literal
+  S_SETREG_IMM32_B32               SOPK_INST_LITERAL literal encoding but no operand can carry a literal
+  V_ADDC_CO_U32                    VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_addc_co_u32_sdwa v0, s[0:1], v1, v2, vcc': <stdin>:1:24: error: invalid operand for instruction
+  V_ADD_CO_U32                     VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_add_co_u32_sdwa v0, s[0:1], v1, v2': <stdin>:1:23: error: invalid operand for instruction
+  V_ASHRREV_I16                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_ASHRREV_I32                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_CLREXCP                        VOP1_INST_LITERAL literal encoding but no operand can carry a literal
+  V_INTERP_MOV_F32                 ENC_VINTRP synth error: KeyError('OPR_PARAM')
+  V_INTERP_MOV_F32                 ENC_VOP3   synth error: KeyError('OPR_PARAM')
+  V_INTERP_P1LL_F16                ENC_VOP3   synth error: KeyError('OPR_ATTR')
+  V_INTERP_P1LV_F16                ENC_VOP3   synth error: KeyError('OPR_ATTR')
+  V_INTERP_P1_F32                  ENC_VOP3   synth error: KeyError('OPR_ATTR')
+  V_INTERP_P2_F16                  ENC_VOP3   synth error: KeyError('OPR_ATTR')
+  V_INTERP_P2_F32                  ENC_VOP3   synth error: KeyError('OPR_ATTR')
+  V_INTERP_P2_LEGACY_F16           ENC_VOP3   synth error: KeyError('OPR_ATTR')
+  V_LSHLREV_B16                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_LSHLREV_B32                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_LSHRREV_B16                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_LSHRREV_B32                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_MFMA_F32_16X16X16F16           VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_16X16X1F32            VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_16X16X2BF16           VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_16X16X4F16            VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_16X16X4F32            VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_16X16X8BF16           VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_32X32X1F32            VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_32X32X2BF16           VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_32X32X2F32            VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_32X32X4BF16           VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_32X32X4F16            VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_32X32X8F16            VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_4X4X1F32              VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_4X4X2BF16             VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_F32_4X4X4F16              VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_I32_16X16X16I8            VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_I32_16X16X4I8             VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_I32_32X32X4I8             VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_I32_32X32X8I8             VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_MFMA_I32_4X4X4I8               VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
+  V_NOP                            VOP1_INST_LITERAL literal encoding but no operand can carry a literal
+  V_SUBBREV_CO_U32                 VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_SUBBREV_CO_U32                 VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_subbrev_co_u32_sdwa v0, s[0:1], v1, v2, vcc': <stdin>:1:27: error: invalid operand for instruction
+  V_SUBB_CO_U32                    VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_subb_co_u32_sdwa v0, s[0:1], v1, v2, vcc': <stdin>:1:24: error: invalid operand for instruction
+  V_SUBREV_CO_U32                  VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_SUBREV_CO_U32                  VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_subrev_co_u32_sdwa v0, s[0:1], v1, v2': <stdin>:1:26: error: invalid operand for instruction
+  V_SUBREV_F16                     VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_SUBREV_U16                     VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_SUBREV_U32                     VOP2_INST_LITERAL literal encoding but no operand can carry a literal
+  V_SUB_CO_U32                     VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_sub_co_u32_sdwa v0, s[0:1], v1, v2': <stdin>:1:23: error: invalid operand for instruction
+  V_WRITELANE_B32                  ENC_VOP3   no candidate reproduces cdna1 on gfx908: 'v_writelane_b32_e64 v0, s0, s1': <stdin>:1:1: error: e64 variant of this instruction is not supported; 'v_writelane_b3
+
+-- UNMAPPED operand types encountered (0) --
+
+-- needed instructions not emitted (165/337) --
+  BUFFER_GL0_INV                   NOT_IN_CDNA1
+  BUFFER_GL1_INV                   NOT_IN_CDNA1
+  BUFFER_INV                       NOT_IN_CDNA1
+  BUFFER_WBL2                      NOT_IN_CDNA1
+  DS_BPERMUTE_FI_B32               NOT_IN_CDNA1
+  DS_LOAD_U16_D16                  NOT_IN_CDNA1
+  DS_LOAD_U16_D16_HI               NOT_IN_CDNA1
+  DS_READ_B64_TR_B16               NOT_IN_CDNA1
+  DS_READ_B64_TR_B4                NOT_IN_CDNA1
+  DS_READ_B64_TR_B8                NOT_IN_CDNA1
+  DS_READ_B96_TR_B6                NOT_IN_CDNA1
+  FLAT_ATOMIC_CMPSWAP_B32          NOT_IN_CDNA1
+  GLOBAL_INV                       NOT_IN_CDNA1
+  GLOBAL_WB                        NOT_IN_CDNA1
+  GLOBAL_WBINV                     NOT_IN_CDNA1
+  S_ADDK_CO_I32                    NOT_IN_CDNA1
+  S_BARRIER_SIGNAL                 NOT_IN_CDNA1
+  S_BARRIER_WAIT                   NOT_IN_CDNA1
+  S_BUFFER_PREFETCH_DATA           NOT_IN_CDNA1
+  S_CLZ_I32_U32                    NOT_IN_CDNA1
+  S_CVT_PK_RTZ_F16_F32             NOT_IN_CDNA1
+  S_FMAAK_F32                      NOT_IN_CDNA1
+  S_FMAC_F16                       NOT_IN_CDNA1
+  S_FMAC_F32                       NOT_IN_CDNA1
+  S_FMAMK_F32                      NOT_IN_CDNA1
+  S_GL1_INV                        NOT_IN_CDNA1
+  S_LOAD_B96                       NOT_IN_CDNA1
+  S_PREFETCH_DATA                  NOT_IN_CDNA1
+  S_PREFETCH_DATA_PC_REL           NOT_IN_CDNA1
+  S_PREFETCH_INST                  NOT_IN_CDNA1
+  S_PREFETCH_INST_PC_REL           NOT_IN_CDNA1
+  S_SET_INST_PREFETCH_DISTANCE     NOT_IN_CDNA1
+  S_WAIT_ALU                       NOT_IN_CDNA1
+  S_WAITCNT_DEPCTR                 NOT_IN_CDNA1
+  S_WAITCNT_VSCNT                  NOT_IN_CDNA1
+  S_WAIT_DSCNT                     NOT_IN_CDNA1
+  S_WAIT_IDLE                      NOT_IN_CDNA1
+  S_WAIT_KMCNT                     NOT_IN_CDNA1
+  S_WAIT_LOADCNT                   NOT_IN_CDNA1
+  S_WAIT_STORECNT                  NOT_IN_CDNA1
+  V_ACCVGPR_WRITE                  ABSENT
+  V_CLS_I32                        NOT_IN_CDNA1
+  V_CLZ_I32_U32                    NOT_IN_CDNA1
+  V_CTZ_I32_B32                    NOT_IN_CDNA1
+  V_CVT_PK_BF16_F32                NOT_IN_CDNA1
+  V_CVT_PK_RTZ_F16_F32             NOT_IN_CDNA1
+  V_DOT2_F32_BF16                  NOT_IN_CDNA1
+  V_DOT2_F32_F16                   ABSENT
+  V_DOT4_I32_IU8                   NOT_IN_CDNA1
+  V_DOT4_U32_U8                    ABSENT
+  V_DOT8_I32_IU4                   NOT_IN_CDNA1
+  V_DOT8_U32_U4                    ABSENT
+  V_FMAAK_F16                      NOT_IN_CDNA1
+  V_FMAAK_F32                      NOT_IN_CDNA1
+  V_FMAC_F16                       NOT_IN_CDNA1
+  V_FMAC_F32                       ABSENT
+  V_FMAC_F64                       NOT_IN_CDNA1
+  V_FMA_MIX_F32                    NOT_IN_CDNA1
+  V_FMA_MIXHI_F16                  NOT_IN_CDNA1
+  V_FMA_MIXLO_F16                  NOT_IN_CDNA1
+  V_FMAMK_F16                      NOT_IN_CDNA1
+  V_FMAMK_F32                      NOT_IN_CDNA1
+  V_MAX_NUM_F32                    NOT_IN_CDNA1
+  V_MED3_NUM_F32                   NOT_IN_CDNA1
+  V_MFMA_F32_16X16X128_F8F6F4      NOT_IN_CDNA1
+  V_MFMA_F32_16X16X1_4B_F32        NOT_IN_CDNA1
+  V_MFMA_F32_16X16X16_BF16         NOT_IN_CDNA1
+  V_MFMA_F32_16X16X16_F16          NOT_IN_CDNA1
+  V_MFMA_F32_16X16X32_BF16         NOT_IN_CDNA1
+  V_MFMA_F32_16X16X32_BF8_BF8      NOT_IN_CDNA1
+  V_MFMA_F32_16X16X32_BF8_FP8      NOT_IN_CDNA1
+  V_MFMA_F32_16X16X32_F16          NOT_IN_CDNA1
+  V_MFMA_F32_16X16X32_FP8_BF8      NOT_IN_CDNA1
+  V_MFMA_F32_16X16X32_FP8_FP8      NOT_IN_CDNA1
+  V_MFMA_F32_16X16X4_4B_BF16       NOT_IN_CDNA1
+  V_MFMA_F32_16X16X4_4B_F16        NOT_IN_CDNA1
+  V_MFMA_F32_16X16X4_F32           NOT_IN_CDNA1
+  V_MFMA_F32_16X16X8_XF32          NOT_IN_CDNA1
+  V_MFMA_F32_32X32X1_2B_F32        NOT_IN_CDNA1
+  V_MFMA_F32_32X32X16_BF16         NOT_IN_CDNA1
+  V_MFMA_F32_32X32X16_BF8_BF8      NOT_IN_CDNA1
+  V_MFMA_F32_32X32X16_BF8_FP8      NOT_IN_CDNA1
+  V_MFMA_F32_32X32X16_F16          NOT_IN_CDNA1
+  V_MFMA_F32_32X32X16_FP8_BF8      NOT_IN_CDNA1
+  V_MFMA_F32_32X32X16_FP8_FP8      NOT_IN_CDNA1
+  V_MFMA_F32_32X32X2_F32           NOT_IN_CDNA1
+  V_MFMA_F32_32X32X4_2B_BF16       NOT_IN_CDNA1
+  V_MFMA_F32_32X32X4_2B_F16        NOT_IN_CDNA1
+  V_MFMA_F32_32X32X4_XF32          NOT_IN_CDNA1
+  V_MFMA_F32_32X32X64_F8F6F4       NOT_IN_CDNA1
+  V_MFMA_F32_32X32X8_BF16          NOT_IN_CDNA1
+  V_MFMA_F32_32X32X8_F16           NOT_IN_CDNA1
+  V_MFMA_F32_4X4X1_16B_F32         NOT_IN_CDNA1
+  V_MFMA_F32_4X4X4_16B_BF16        NOT_IN_CDNA1
+  V_MFMA_F32_4X4X4_16B_F16         NOT_IN_CDNA1
+  V_MFMA_F64_16X16X4_F64           NOT_IN_CDNA1
+  V_MFMA_F64_4X4X4_4B_F64          NOT_IN_CDNA1
+  V_MFMA_I32_16X16X32_I8           NOT_IN_CDNA1
+  V_MFMA_I32_16X16X4_4B_I8         NOT_IN_CDNA1
+  V_MFMA_I32_16X16X64_I8           NOT_IN_CDNA1
+  V_MFMA_I32_32X32X16_I8           NOT_IN_CDNA1
+  V_MFMA_I32_32X32X32_I8           NOT_IN_CDNA1
+  V_MFMA_I32_32X32X4_2B_I8         NOT_IN_CDNA1
+  V_MFMA_I32_4X4X4_16B_I8          NOT_IN_CDNA1
+  V_MFMA_SCALE_F32_16X16X128_F8F6F4 NOT_IN_CDNA1
+  V_MFMA_SCALE_F32_32X32X64_F8F6F4 NOT_IN_CDNA1
+  V_MIN_NUM_F32                    NOT_IN_CDNA1
+  V_PERMLANE64_B32                 NOT_IN_CDNA1
+  V_PERMLANEX16_B32                NOT_IN_CDNA1
+  V_PK_ADD_F32                     NOT_IN_CDNA1
+  V_PK_FMA_BF16                    NOT_IN_CDNA1
+  V_PK_FMAC_F16                    ABSENT
+  V_PK_FMA_F32                     NOT_IN_CDNA1
+  V_PK_MAXIMUM_F16                 NOT_IN_CDNA1
+  V_PK_MAX_NUM_F16                 NOT_IN_CDNA1
+  V_PK_MINIMUM_F16                 NOT_IN_CDNA1
+  V_PK_MIN_NUM_F16                 NOT_IN_CDNA1
+  V_PK_MUL_BF16                    NOT_IN_CDNA1
+  V_PK_MUL_F32                     NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X128_BF8_BF8   NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X128_BF8_FP8   NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X128_FP8_BF8   NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X128_FP8_FP8   NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X32_BF16       NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X32_F16        NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X64_BF16       NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X64_BF8_BF8    NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X64_BF8_FP8    NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X64_F16        NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X64_FP8_BF8    NOT_IN_CDNA1
+  V_SMFMAC_F32_16X16X64_FP8_FP8    NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X16_BF16       NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X16_F16        NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X32_BF16       NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X32_BF8_BF8    NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X32_BF8_FP8    NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X32_F16        NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X32_FP8_BF8    NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X32_FP8_FP8    NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X64_BF8_BF8    NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X64_BF8_FP8    NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X64_FP8_BF8    NOT_IN_CDNA1
+  V_SMFMAC_F32_32X32X64_FP8_FP8    NOT_IN_CDNA1
+  V_SMFMAC_I32_16X16X128_I8        NOT_IN_CDNA1
+  V_SMFMAC_I32_16X16X64_I8         NOT_IN_CDNA1
+  V_SMFMAC_I32_32X32X32_I8         NOT_IN_CDNA1
+  V_SMFMAC_I32_32X32X64_I8         NOT_IN_CDNA1
+  V_SWMMAC_BF16_16X16X32_BF16      NOT_IN_CDNA1
+  V_SWMMAC_F16_16X16X32_F16        NOT_IN_CDNA1
+  V_SWMMAC_F32_16X16X32_BF16       NOT_IN_CDNA1
+  V_SWMMAC_F32_16X16X32_BF8_BF8    NOT_IN_CDNA1
+  V_SWMMAC_F32_16X16X32_BF8_FP8    NOT_IN_CDNA1
+  V_SWMMAC_F32_16X16X32_F16        NOT_IN_CDNA1
+  V_SWMMAC_F32_16X16X32_FP8_BF8    NOT_IN_CDNA1
+  V_SWMMAC_F32_16X16X32_FP8_FP8    NOT_IN_CDNA1
+  V_SWMMAC_I32_16X16X32_IU4        NOT_IN_CDNA1
+  V_SWMMAC_I32_16X16X32_IU8        NOT_IN_CDNA1
+  V_SWMMAC_I32_16X16X64_IU4        NOT_IN_CDNA1
+  V_WMMA_BF16_16X16X16_BF16        NOT_IN_CDNA1
+  V_WMMA_F16_16X16X16_F16          NOT_IN_CDNA1
+  V_WMMA_F32_16X16X16_BF16         NOT_IN_CDNA1
+  V_WMMA_F32_16X16X16_F16          NOT_IN_CDNA1
+  V_WMMA_I32_16X16X16_IU4          NOT_IN_CDNA1
+  V_WMMA_I32_16X16X16_IU8          NOT_IN_CDNA1
+  V_WMMA_I32_16X16X32_IU4          NOT_IN_CDNA1
