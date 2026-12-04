@@ -11,8 +11,8 @@
   </Document>
   <ISA>
     <Architecture>
-      <ArchitectureName>AMD CDNA 1</ArchitectureName>
-      <ArchitectureId>0</ArchitectureId>
+      <ArchitectureName>AMD GCN 5</ArchitectureName>
+      <ArchitectureId>20</ArchitectureId>
     </Architecture>
     <Encodings>
       <Encoding Order="-1">
@@ -72593,6 +72593,81 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
             </Operands>
             <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
           </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>SOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit_0</EncodingCondition>
+            <Opcode Radix="10">41</Opcode>
+            <Operands>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_B64</DataFormatName>
+                <OperandType>OPR_SSRC_NOLIT</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>SSRC1</FieldName>
+                <DataFormatName>FMT_NUM_B64</DataFormatName>
+                <OperandType>OPR_SSRC_NOLIT</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+              <Operand Input="false" Output="true" IsImplicit="true" IsBinaryMicrocodeRequired="true" Order="3">
+                <DataFormatName>FMT_NUM_B64</DataFormatName>
+                <OperandType>OPR_PC</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>SOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit_1</EncodingCondition>
+            <Opcode Radix="10">41</Opcode>
+            <Operands>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>SSRC0</FieldName>
+                <DataFormatName>FMT_NUM_B64</DataFormatName>
+                <OperandType>OPR_SSRC_NOLIT</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_B64</DataFormatName>
+                <OperandType>OPR_SSRC_NOLIT</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+              <Operand Input="false" Output="true" IsImplicit="true" IsBinaryMicrocodeRequired="true" Order="3">
+                <DataFormatName>FMT_NUM_B64</DataFormatName>
+                <OperandType>OPR_PC</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>SOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit_0_has_lit_1</EncodingCondition>
+            <Opcode Radix="10">41</Opcode>
+            <Operands>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_B64</DataFormatName>
+                <OperandType>OPR_SSRC_NOLIT</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_B64</DataFormatName>
+                <OperandType>OPR_SSRC_NOLIT</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+              <Operand Input="false" Output="true" IsImplicit="true" IsBinaryMicrocodeRequired="true" Order="3">
+                <DataFormatName>FMT_NUM_B64</DataFormatName>
+                <OperandType>OPR_PC</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
         </InstructionEncodings>
         <FunctionalGroup>
           <Name>SALU</Name>
@@ -89089,6 +89164,32 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
             <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
           </InstructionEncoding>
           <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">16</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
             <EncodingName>VOP2_VOP_DPP</EncodingName>
             <EncodingCondition>has_dpp</EncodingCondition>
             <Opcode Radix="10">16</Opcode>
@@ -89213,6 +89314,32 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
             <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
           </InstructionEncoding>
           <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">17</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_I32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_I32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
             <EncodingName>VOP2_VOP_DPP</EncodingName>
             <EncodingCondition>has_dpp</EncodingCondition>
             <Opcode Radix="10">17</Opcode>
@@ -89323,6 +89450,32 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
               </Operand>
               <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
                 <FieldName>SRC0</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">18</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
                 <DataFormatName>FMT_NUM_U32</DataFormatName>
                 <OperandType>OPR_SRC_NOLDS</OperandType>
                 <OperandSize>32</OperandSize>
@@ -90498,6 +90651,37 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
             <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
           </InstructionEncoding>
           <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">27</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="false" Order="2">
+                <DataFormatName>FMT_NUM_M64</DataFormatName>
+                <OperandType>OPR_VCC</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="4">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
             <EncodingName>VOP2_VOP_DPP</EncodingName>
             <EncodingCondition>has_dpp</EncodingCondition>
             <Opcode Radix="10">27</Opcode>
@@ -90949,6 +91133,42 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
             <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
           </InstructionEncoding>
           <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">30</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="false" Order="2">
+                <DataFormatName>FMT_NUM_M64</DataFormatName>
+                <OperandType>OPR_VCC</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="4">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="false" Order="5">
+                <DataFormatName>FMT_NUM_M64</DataFormatName>
+                <OperandType>OPR_VCC</OperandType>
+                <OperandSize>64</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
             <EncodingName>VOP2_VOP_DPP</EncodingName>
             <EncodingCondition>has_dpp</EncodingCondition>
             <Opcode Radix="10">30</Opcode>
@@ -91355,6 +91575,32 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
               </Operand>
               <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
                 <FieldName>SRC0</FieldName>
+                <DataFormatName>FMT_NUM_F16</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_F16</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">33</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_F16</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
                 <DataFormatName>FMT_NUM_F16</DataFormatName>
                 <OperandType>OPR_SRC_NOLDS</OperandType>
                 <OperandSize>16</OperandSize>
@@ -92235,6 +92481,32 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
             <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
           </InstructionEncoding>
           <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">40</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_U16</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_U16</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_U16</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
             <EncodingName>VOP2_VOP_DPP</EncodingName>
             <EncodingCondition>has_dpp</EncodingCondition>
             <Opcode Radix="10">40</Opcode>
@@ -92509,6 +92781,32 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
             <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
           </InstructionEncoding>
           <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">42</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_U16</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_U16</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_U16</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
             <EncodingName>VOP2_VOP_DPP</EncodingName>
             <EncodingCondition>has_dpp</EncodingCondition>
             <Opcode Radix="10">42</Opcode>
@@ -92633,6 +92931,32 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
             <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
           </InstructionEncoding>
           <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">43</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_U16</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
+                <DataFormatName>FMT_NUM_U16</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_U16</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
             <EncodingName>VOP2_VOP_DPP</EncodingName>
             <EncodingCondition>has_dpp</EncodingCondition>
             <Opcode Radix="10">43</Opcode>
@@ -92743,6 +93067,32 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
               </Operand>
               <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
                 <FieldName>SRC0</FieldName>
+                <DataFormatName>FMT_NUM_U16</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_I16</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">44</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_I16</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>16</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
                 <DataFormatName>FMT_NUM_U16</DataFormatName>
                 <OperandType>OPR_SRC_NOLDS</OperandType>
                 <OperandSize>16</OperandSize>
@@ -94217,6 +94567,32 @@ Alignment restriction: unless otherwise noted, 64-bit TTMP values must be even-a
               </Operand>
               <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
                 <FieldName>SRC0</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_SRC_NOLDS</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="3">
+                <FieldName>VSRC1</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+            </Operands>
+            <Description>derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL</Description>
+          </InstructionEncoding>
+          <InstructionEncoding Provenance="derived from cdna1; verified llvm-mc gfx900; class=IDENTICAL">
+            <EncodingName>VOP2_INST_LITERAL</EncodingName>
+            <EncodingCondition>has_lit</EncodingCondition>
+            <Opcode Radix="10">54</Opcode>
+            <Operands>
+              <Operand Input="false" Output="true" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="1">
+                <FieldName>VDST</FieldName>
+                <DataFormatName>FMT_NUM_U32</DataFormatName>
+                <OperandType>OPR_VGPR</OperandType>
+                <OperandSize>32</OperandSize>
+              </Operand>
+              <Operand Input="true" Output="false" IsImplicit="false" IsBinaryMicrocodeRequired="true" Order="2">
+                <FieldName>LITERAL</FieldName>
                 <DataFormatName>FMT_NUM_U32</DataFormatName>
                 <OperandType>OPR_SRC_NOLDS</OperandType>
                 <OperandSize>32</OperandSize>

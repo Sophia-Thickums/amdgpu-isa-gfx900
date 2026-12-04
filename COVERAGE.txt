@@ -1,11 +1,11 @@
 === gfx900 derivation coverage ===
 records: 2470
-  IDENTICAL        2324
+  IDENTICAL        2338
   OPCODE_DIFFERS   0
   TARGET_ONLY      3
   SHAPE_DIFFERS    0
   ABSENT           40
-  UNSYNTHESISABLE  103
+  UNSYNTHESISABLE  89
 
 -- ABSENT (40) --
   BUFFER_ATOMIC_ADD_F32            ENC_MUBUF  <stdin>:1:1: error: instruction not supported on this GPU (gfx900): buffer_atomic_add_f32
@@ -51,7 +51,7 @@ records: 2470
 
 -- SHAPE_DIFFERS (0) --
 
--- UNSYNTHESISABLE (103) --
+-- UNSYNTHESISABLE (89) --
   BUFFER_STORE_LDS_DWORD           ENC_MUBUF  no candidate reproduces cdna1 on gfx908: 'buffer_store_lds_dword off, s[0:3], 1': <stdin>:1:24: error: invalid operand for instruction; 'buffer_store_lds_dword 
   DS_GWS_BARRIER                   ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_barrier v0': <stdin>:1:1: error: too few operands for instruction
   DS_GWS_INIT                      ENC_DS     no candidate reproduces cdna1 on gfx908: 'ds_gws_init v0': <stdin>:1:1: error: too few operands for instruction
@@ -103,15 +103,10 @@ records: 2470
   IMAGE_GATHER4_L_O                ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_l_o v[0:3], v[4:8], s[0:7], s[8:11] dmask:0xf': <stdin>:1:51: error: invalid image_gather dmask: only on
   IMAGE_GATHER4_O                  ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather4_o v[0:3], v[4:7], s[0:7], s[8:11] dmask:0xf': <stdin>:1:49: error: invalid image_gather dmask: only one 
   IMAGE_GATHER8H_PCK               ENC_MIMG   no candidate reproduces cdna1 on gfx908: 'image_gather8h_pck v[0:3], v[4:6], s[0:7], s[8:11] dmask:0xf': <stdin>:1:1: error: invalid instruction; 'image_gather8
-  S_CBRANCH_G_FORK                 SOP2_INST_LITERAL literal encoding but no operand can carry a literal
-  S_CBRANCH_G_FORK                 SOP2_INST_LITERAL literal encoding but no operand can carry a literal
-  S_CBRANCH_G_FORK                 SOP2_INST_LITERAL literal encoding but no operand can carry a literal
   S_CBRANCH_JOIN                   SOP1_INST_LITERAL literal encoding but no operand can carry a literal
   S_SETREG_IMM32_B32               SOPK_INST_LITERAL literal encoding but no operand can carry a literal
   V_ADDC_CO_U32                    VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_addc_co_u32_sdwa v0, s[0:1], v1, v2, vcc': <stdin>:1:24: error: invalid operand for instruction
   V_ADD_CO_U32                     VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_add_co_u32_sdwa v0, s[0:1], v1, v2': <stdin>:1:23: error: invalid operand for instruction
-  V_ASHRREV_I16                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
-  V_ASHRREV_I32                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
   V_CLREXCP                        VOP1_INST_LITERAL literal encoding but no operand can carry a literal
   V_INTERP_MOV_F32                 ENC_VINTRP synth error: KeyError('OPR_PARAM')
   V_INTERP_MOV_F32                 ENC_VOP3   synth error: KeyError('OPR_PARAM')
@@ -121,10 +116,6 @@ records: 2470
   V_INTERP_P2_F16                  ENC_VOP3   synth error: KeyError('OPR_ATTR')
   V_INTERP_P2_F32                  ENC_VOP3   synth error: KeyError('OPR_ATTR')
   V_INTERP_P2_LEGACY_F16           ENC_VOP3   synth error: KeyError('OPR_ATTR')
-  V_LSHLREV_B16                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
-  V_LSHLREV_B32                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
-  V_LSHRREV_B16                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
-  V_LSHRREV_B32                    VOP2_INST_LITERAL literal encoding but no operand can carry a literal
   V_MFMA_F32_16X16X16F16           VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
   V_MFMA_F32_16X16X1F32            VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
   V_MFMA_F32_16X16X2BF16           VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
@@ -146,14 +137,9 @@ records: 2470
   V_MFMA_I32_32X32X8I8             VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
   V_MFMA_I32_4X4X4I8               VOP3P_MFMA synth error: KeyError('OPR_SRC_ACCVGPR_OR_CONST')
   V_NOP                            VOP1_INST_LITERAL literal encoding but no operand can carry a literal
-  V_SUBBREV_CO_U32                 VOP2_INST_LITERAL literal encoding but no operand can carry a literal
   V_SUBBREV_CO_U32                 VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_subbrev_co_u32_sdwa v0, s[0:1], v1, v2, vcc': <stdin>:1:27: error: invalid operand for instruction
   V_SUBB_CO_U32                    VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_subb_co_u32_sdwa v0, s[0:1], v1, v2, vcc': <stdin>:1:24: error: invalid operand for instruction
-  V_SUBREV_CO_U32                  VOP2_INST_LITERAL literal encoding but no operand can carry a literal
   V_SUBREV_CO_U32                  VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_subrev_co_u32_sdwa v0, s[0:1], v1, v2': <stdin>:1:26: error: invalid operand for instruction
-  V_SUBREV_F16                     VOP2_INST_LITERAL literal encoding but no operand can carry a literal
-  V_SUBREV_U16                     VOP2_INST_LITERAL literal encoding but no operand can carry a literal
-  V_SUBREV_U32                     VOP2_INST_LITERAL literal encoding but no operand can carry a literal
   V_SUB_CO_U32                     VOP2_VOP_SDWA_SDST_ENC no candidate reproduces cdna1 on gfx908: 'v_sub_co_u32_sdwa v0, s[0:1], v1, v2': <stdin>:1:23: error: invalid operand for instruction
 
 -- UNMAPPED operand types encountered (0) --

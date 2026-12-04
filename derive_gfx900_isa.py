@@ -263,8 +263,13 @@ def render_ops(rec, lit, unmapped_seen):
             unmapped_seen[t].append(rec["name"])
             raise Unsynth(f"unmapped operand type {t} (field {o['field']})")
         kind, fixed = OPERAND_MAP[t]
+        # Any source operand the ISA allows to hold an inline constant can carry
+        # the literal form. OPR_SRC_NOLDS was missing from this set, which
+        # silently dropped 18 VOP2/VOP1 *_INST_LITERAL encodings -- found when a
+        # consumer asked for V_LSHRREV_B32's literal encoding and it was absent.
         if lit and not lit_done and o["input"] and t in (
-                "OPR_SRC", "OPR_SSRC", "OPR_SRC_SIMPLE", "OPR_SRC_VGPR_OR_ACCVGPR"):
+                "OPR_SRC", "OPR_SSRC", "OPR_SRC_SIMPLE", "OPR_SRC_VGPR_OR_ACCVGPR",
+                "OPR_SRC_NOLDS", "OPR_SRC_NOLIT", "OPR_SSRC_NOLIT"):
             out.append((o, LITERAL_TEXT))
             lit_done = True
             continue
@@ -651,6 +656,25 @@ import xml.etree.ElementTree as ET
 PROVENANCE = "derived from cdna1; verified llvm-mc gfx900; class={}"
 
 
+ARCH_NAME = "AMD GCN 5"
+ARCH_ID = 20
+
+
+def _rewrite_architecture(root):
+    """The source spec declares CDNA 1; this file describes GCN 5.
+
+    Leaving the donor's identity in place makes a consumer reject the file for
+    the right reason -- the architecture id does not match the key it is
+    registered under -- so it is rewritten rather than inherited.
+    """
+    for el in root.iter():
+        if el.tag == "ArchitectureName":
+            el.text = ARCH_NAME
+        elif el.tag == "ArchitectureId":
+            el.text = str(ARCH_ID)
+    return root
+
+
 def _build_document(src_root):
     src_doc = src_root.find("Document") if src_root is not None else None
     doc = copy.deepcopy(src_doc) if src_doc is not None else ET.Element("Document")
@@ -701,6 +725,7 @@ def emit_xml(src_root, results, out_path):
     for k, v in (src_root.attrib.items() if src_root is not None else []):
         root.set(k, v)
     root.append(_build_document(src_root))
+    _rewrite_architecture(root)
     isa = ET.SubElement(root, "ISA")
     src_isa = src_root.find("ISA") if src_root is not None else None
     if src_isa is not None:
@@ -770,6 +795,9 @@ def emit_xml(src_root, results, out_path):
     except AttributeError:
         pass
     tmp = out_path + ".tmp"
+    # Must be last: the donor's <Architecture> is copied in with the ISA header,
+    # so anything earlier is overwritten by it.
+    _rewrite_architecture(root)
     tree.write(tmp, encoding="utf-8", xml_declaration=True)
     ET.parse(tmp)  # well-formedness check before replacing
     os.replace(tmp, out_path)
